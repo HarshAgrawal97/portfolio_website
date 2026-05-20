@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio-Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: rgb(0, 0, 33);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+            background-color: rgb(18, 18, 62);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            list-style: none;
+            margin: 0 23px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul li a:hover {
+            padding: 10px;
+            border: none;
+            background-color: rgb(112, 72, 152);
+        }
+
+        .left {
+            font-size: 1.5rem;
+        }
+
+        .firstSection {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 80px 0;
+        }
+
+        /* FIX: each direct child takes ~40% so they sit side by side */
+        .firstSection>div {
+            width: 40%;
+        }
+
+        .rightSection img {
+            width: 80%;
+        }
+
+        .leftSection {
+            font-size: 2.5rem;
+        }
+
+        /* FIX: quick-actions is inline inside leftSection, needs smaller font */
+        .quick-actions {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 1rem;
+        }
+
+        .purple {
+            color: rgb(170, 107, 228);
+        }
+
+        #element {
+            color: rgb(170, 107, 228);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left">My Portfolio</div>
+            <div class="right">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="project.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="firstSection">
+            <!-- FIX: leftSection now contains BOTH the text and quick-actions -->
+            <div class="leftSection">
+                Hi, My name is <span class="purple">Harsh</span>
+                <div>and I am a Passionate</div>
+                <span id="element"></span>
+
+                <!-- Quick actions moved inside leftSection so they don't break the flex layout -->
+                <div class="quick-actions">
+                    <a href="resume.pdf" download
+                        style="display:inline-block; padding:10px 14px; background:rgb(112,72,152); border-radius:8px; color:white; text-decoration:none; font-weight:700;">Download
+                        Resume</a>
+                    <a href="https://www.linkedin.com/in/harsh-mittal-a89582292/" target="_blank" rel="noopener noreferrer"
+                        style="display:inline-block; padding:10px 14px; background:rgba(170,107,228,0.22); border:1px solid rgba(170,107,228,0.45); border-radius:8px; color:white; text-decoration:none; font-weight:700;">LinkedIn</a>
+                    <a href="https://github.com/HarshAgrawal97" target="_blank" rel="noopener noreferrer"
+                        style="display:inline-block; padding:10px 14px; background:rgba(170,107,228,0.22); border:1px solid rgba(170,107,228,0.45); border-radius:8px; color:white; text-decoration:none; font-weight:700;">GitHub</a>
+                </div>
+            </div>
+
+            <div class="rightSection">
+                <img src="bg.png" alt="Hero illustration">
+            </div>
+        </section>
+
+
+    </main>
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script>
+        var typed = new Typed('#element', {
+            strings: ['Web Developer', 'App Developer', 'DSA Learner', 'Java Developer'],
+            typeSpeed: 50,
+        });
+    </script>
+</body>
+
+</html>

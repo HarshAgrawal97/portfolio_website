@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Portfolio-Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(0, 0, 33);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+            background-color: rgb(18, 18, 62);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            list-style: none;
+            margin: 0 23px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul li a:hover {
+            padding: 10px;
+            background-color: rgb(112, 72, 152);
+        }
+
+        .left {
+            font-size: 1.5rem;
+        }
+
+        .purple {
+            color: rgb(170, 107, 228);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .heading {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .about-top {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px solid rgba(170, 107, 228, 0.6);
+            overflow: hidden;
+            flex-shrink: 0;
+            background: rgba(170, 107, 228, 0.1);
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 14px;
+            background: rgba(170, 107, 228, 0.2);
+            border: 1px solid rgba(170, 107, 228, 0.35);
+            border-radius: 999px;
+            color: rgb(220, 186, 255);
+            font-size: 0.82rem;
+            margin-bottom: 14px;
+        }
+
+        .about-intro h2 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .about-intro p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            max-width: 560px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .info-card .icon {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card h4 {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: rgba(170, 107, 228, 0.3);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgb(170, 107, 228);
+        }
+
+        .timeline-item h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item span {
+            font-size: 0.85rem;
+            color: rgb(170, 107, 228);
+        }
+
+        .timeline-item p {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+        }
+
+        .achievements {
+            margin-bottom: 50px;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .achievement-item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgb(170, 107, 228);
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+
+        .achievement-item p {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .cert-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(170, 107, 228, 0.25);
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 50px;
+        }
+
+        .interest-tag {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .cta-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            padding: 12px 28px;
+            background: rgb(112, 72, 152);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: rgb(140, 95, 185);
+        }
+
+        .btn-secondary {
+            padding: 12px 28px;
+            background: rgba(170, 107, 228, 0.15);
+            border: 1px solid rgba(170, 107, 228, 0.4);
+            color: rgb(220, 186, 255);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(170, 107, 228, 0.28);
+        }
+
+        @media (max-width: 600px) {
+            .heading {
+                font-size: 1.8rem;
+            }
+
+            .about-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .about-photo {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left">My Portfolio</div>
+            <div class="right">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html"
+                            style="background-color: rgb(112, 72, 152); padding: 10px; border-radius: 6px;">About</a>
+                    </li>
+                    <li><a href="project.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="heading">About <span class="purple">Me</span></div>
+
+            <!-- Photo + Intro -->
+            <div class="about-top">
+                <div class="about-photo">
+                    <img src="myphoto.jpeg" alt="Harsh Mittal">
+                </div>
+                <div class="about-intro">
+                    <span class="badge">Available for Work</span>
+                    <h2>Hi, I'm <span class="purple">Harsh Mittal</span></h2>
+                    <p>
+                        To work in a challenging and growth-oriented company where I can use my skills in Web and App
+                        Development, learn new technologies, and contribute to real-world projects.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Info Cards -->
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">📍</div>
+                    <h4>Location</h4>
+                    <p>Dhaulpur, Rajasthan</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🎓</div>
+                    <h4>Education</h4>
+                    <p>BCA — GLA University</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">📞</div>
+                    <h4>Phone</h4>
+                    <p>+91 9783028680</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">📧</div>
+                    <h4>Email</h4>
+                    <p style="font-size: 0.78rem;">harshmittal1584@gmail.com</p>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section-title">My <span class="purple">Education</span></div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>BCA — GLA University, Mathura</h4>
+                    <span>2023 – 2026</span>
+                    <p>CGPA: 69%</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Intermediate (12th) — B.A.V.M School, Dhaulpur</h4>
+                    <span>Completed 03/2021</span>
+                    <p>Percentage: 64.4%</p>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="section-title">My <span class="purple">Achievements</span></div>
+            <div class="achievements">
+                <div class="achievement-item">
+                    <div class="dot"></div>
+                    <p>🏆 PCP Talent Reward Examination — 94th Rank out of 2067 students</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="dot"></div>
+                    <p>🥇 Best Examination (Plus Point Institute) — 9th Rank in Class 10</p>
+                </div>
+                <div class="achievement-item">
+                    <div class="dot"></div>
+                    <p>💻 50+ Coding Problems solved on LeetCode</p>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="section-title">My <span class="purple">Certifications</span></div>
+            <div class="cert-grid">
+                <div class="cert-card">🍃 MongoDB Basics Certificate</div>
+                <div class="cert-card">📊 Excel Certificate — Udemy (Advanced)</div>
+            </div>
+
+            <!-- Interests -->
+            <div class="section-title">My <span class="purple">Interests</span></div>
+            <div class="interests">
+                <span class="interest-tag">☕ Java</span>
+                <span class="interest-tag">🐍 Python</span>
+                <span class="interest-tag">🌐 HTML5</span>
+                <span class="interest-tag">🎨 CSS3</span>
+                <span class="interest-tag">⚡ JavaScript</span>
+                <span class="interest-tag">🗄️ DBMS</span>
+                <span class="interest-tag">🔷 OOPs</span>
+                <span class="interest-tag">📊 SQL</span>
+                <span class="interest-tag">📗 MS Excel</span>
+                <span class="interest-tag">🧾 Tally ERP 9</span>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-btns">
+                <a href="resume.pdf" download class="btn-primary">📄 Download Resume</a>
+                <a href="contact.html" class="btn-secondary">📩 Contact Me</a>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+</html>
